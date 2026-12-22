@@ -1,0 +1,17 @@
+name: Deploy to dev
+
+on:
+  workflow_dispatch:
+    inputs:
+      seconds:
+        description: how long the fake deploy runs
+        default: "120"
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fake deploy to dev (sleeps)
+        run: |
+          echo "fake deploy, sleeping ${{ github.event.inputs.seconds }}s"
+          sleep "${{ github.event.inputs.seconds }}"
